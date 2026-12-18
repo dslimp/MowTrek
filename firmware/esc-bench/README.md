@@ -50,7 +50,7 @@ GND тестера ────────────────────�
 5. Нажатие BOOT во время прогона или команда «СТОП» возвращают сигнал в нейтраль. Это программная остановка. Закрытие страницы и потеря Wi-Fi не прерывают локальный прогон. При сбое отключить силовое питание. Перед разборкой обесточить ESC.
 6. Скачать CSV после каждого дубля до перезапуска. В оперативной памяти остаётся только последний запуск каждой категории TEST, A, B. Кнопка BOOT нужна даже при наличии Wi-Fi. Переход REC с sync=1 отмечает начало интервала, elapsed_ms идёт от начала отсчёта. Инверсия экрана на 300 мс служит визуальным маркером с небольшой задержкой обновления. В CSV записаны команды и времена смены этапов. Звук, напряжение, ток и обороты измеряются отдельно. На странице есть расчёт по времени десяти оборотов диска, от первого до одиннадцатого прохода метки.
 
-[Параметры входов ESP32, таблица DC Characteristics](https://documentation.espressif.com/esp32_datasheet_en.pdf) · [Аппаратный PWM LEDC](https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/peripherals/ledc.html) · [Пример реверсивного ESC с 1500 мкс](https://bluerobotics.com/learn/guide-for-controlling-the-basic-esc-with-a-potentiometer/). Конкретная модель регулятора пока не установлена.
+[Результаты первых замеров](../../docs/t11/tests.md) · [Параметры входов ESP32, таблица DC Characteristics](https://documentation.espressif.com/esp32_datasheet_en.pdf) · [Аппаратный PWM LEDC](https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/peripherals/ledc.html) · [Пример реверсивного ESC с 1500 мкс](https://bluerobotics.com/learn/guide-for-controlling-the-basic-esc-with-a-potentiometer/). Конкретная модель регулятора пока не установлена.
 
 ## Проверка без прошивки
 
