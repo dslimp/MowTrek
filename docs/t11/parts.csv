@@ -1,0 +1,23 @@
+﻿Код,Деталь,Количество,X мм,Y мм,Z мм,Файл
+T06,Ось переднего колеса,1,84.7,16.0,13.2,stl/T11/caster/T06_printed_wheel_axle_1pcs.stl
+T08,Гайка оси и гайка шкворня,2,15.0,17.3,8.5,stl/T11/caster/T08_printed_nut_2pcs.stl
+T07D,Шкворень под раму толщиной 15 мм,1,62.5,19.9,16.7,stl/T11/caster/T07D_direct_kingpin_15mm_1pcs.stl
+T04,Боковые проставки колеса,2,30.0,30.0,16.8,stl/T11/caster/T04_axle_spacer_2pcs.stl
+T05,Проставка вилки,1,30.0,30.0,4.0,stl/T11/caster/T05_pivot_spacer_1pcs.stl
+07,Усиленный переходник мотора,2,20.0,20.0,9.6,stl/T11/drive/07_sunnysky_adapter.stl
+05,Вал эксцентрика,2,21.0,21.0,19.5,stl/T11/drive/05_eccentric_shaft.stl
+04,Эксцентрик,2,82.1,82.1,8.0,stl/T11/drive/04_eccentric.stl
+03,Сепаратор,2,88.2,88.2,19.5,stl/T11/drive/03_separator.stl
+01,Корпус,2,108.0,108.0,16.5,stl/T11/drive/01_housing.stl
+02,Передняя крышка редуктора,2,108.0,108.0,11.0,stl/T11/drive/02_output_cover.stl
+M34,Крышка мотора с полкой,2,83.7,83.7,54.0,stl/T11/wheels/M34_VPTC_support_2pcs.stl
+08,Отдельный фланец под M58,1,56.0,56.0,4.7,stl/T11/drive/08_output_flange.stl
+M58,Левый диск под отдельный фланец,1,162.0,162.0,30.3,stl/T11/wheels/M58_VPTC_hub_1pcs.stl
+M58F,Правый диск со встроенным фланцем,1,162.0,162.0,33.0,stl/T11/wheels/M58F_VPTC_hub_integrated_1pcs.stl
+M59,Внутреннее кольцо,2,162.0,162.0,7.9,stl/T11/wheels/M59_inner_ring_2pcs.stl
+11WL,Левая шина,1,250.0,250.0,100.0,stl/T11/wheels/11WL_wheel_250x100_left_1pcs.stl
+11W,Правая шина,1,250.0,250.0,100.0,stl/T11/wheels/11W_wheel_250x100_right_1pcs.stl
+T03,Узкое колесо,1,120.0,120.0,16.0,stl/T11/caster/T03_front_wheel_6000RS_1pcs.stl
+T10,Чашка подшипника поворота,1,44.0,44.0,18.0,stl/T11/caster/T10_direct_6000RS_seat_1pcs.stl
+M49,Вилка,1,70.0,66.0,89.0,stl/T11/caster/M49_caster_fork_1pcs.stl
+T11,Треугольная рама с перемычкой,1,278.0,240.0,15.0,stl/T11/chassis/T11_triangle_floor_1pcs.stl
