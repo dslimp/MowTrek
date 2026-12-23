@@ -1,0 +1,183 @@
+diff --git a/Rover/AP_Arming_Rover.cpp b/Rover/AP_Arming_Rover.cpp
+index fa3d968..a0d69d3 100644
+--- a/Rover/AP_Arming_Rover.cpp
++++ b/Rover/AP_Arming_Rover.cpp
+@@ -83,6 +83,13 @@ bool AP_Arming_Rover::pre_arm_checks(bool report)
+         return false;
+     }
+ 
++#if defined(AP_MOWER_PWM_ENABLED)
++    const bool pwm_ready = hal.rcin->num_channels() == 4;
++    if (!pwm_ready) {
++        check_failed(report, "%s S5-S8: no full frame", hal.rcin->protocol());
++    }
++#endif
++
+     // are arming checks disabled?
+     if (should_skip_all_checks()) {
+         return mandatory_checks(report);
+@@ -96,6 +103,9 @@ bool AP_Arming_Rover::pre_arm_checks(bool report)
+ #pragma clang diagnostic push
+ #pragma clang diagnostic ignored "-Wbitwise-instead-of-logical"
+     return (AP_Arming::pre_arm_checks(report)
++#if defined(AP_MOWER_PWM_ENABLED)
++            & pwm_ready
++#endif
+             & motor_checks(report)
+ #if AP_OAPATHPLANNER_ENABLED
+             & oa_check(report)
+@@ -132,6 +142,13 @@ void AP_Arming_Rover::update_soft_armed()
+  */
+ bool AP_Arming_Rover::arm(AP_Arming::Method method, const bool do_arming_checks)
+ {
++#if defined(AP_MOWER_PWM_ENABLED)
++    if (hal.rcin->num_channels() != 4 || !rover.channel_throttle->in_trim_dz() ||
++        !rover.channel_steer->in_trim_dz()) {
++        check_failed(true, "PWM4: check signal and neutral");
++        return false;
++    }
++#endif
+     if (!AP_Arming::arm(method, do_arming_checks)) {
+         AP_Notify::events.arming_failed = true;
+         return false;
+diff --git a/Rover/radio.cpp b/Rover/radio.cpp
+index 9a2ddee..8cc653c 100644
+--- a/Rover/radio.cpp
++++ b/Rover/radio.cpp
+@@ -63,7 +63,13 @@ void Rover::init_rc_in()
+ 
+ void Rover::read_radio()
+ {
+-    if (!rc().read_input()) {
++    const bool received = rc().read_input();
++#if defined(AP_MOWER_PWM_ENABLED)
++    if (arming.is_armed() && hal.rcin->num_channels() != 4) {
++        arming.disarm(AP_Arming::Method::FAILSAFE_ACTION_TERMINATE);
++    }
++#endif
++    if (!received) {
+         // check if we lost RC link
+         radio_failsafe_check(channel_throttle->get_radio_in());
+         return;
+diff --git a/libraries/AP_HAL_ChibiOS/RCInput.cpp b/libraries/AP_HAL_ChibiOS/RCInput.cpp
+index 2c7bbdf..e375fc1 100644
+--- a/libraries/AP_HAL_ChibiOS/RCInput.cpp
++++ b/libraries/AP_HAL_ChibiOS/RCInput.cpp
+@@ -30,12 +30,31 @@
+ #define SIG_DETECT_TIMEOUT_US 500000
+ using namespace ChibiOS;
+ extern const AP_HAL::HAL& hal;
++#if defined(AP_MOWER_PWM_ENABLED)
++void RCInput::pwm_edge(uint8_t pin, bool high, uint32_t us)
++{
++    if (pin >= 54 && pin <= 57) {
++        _pwm.edge(pin - 54, high, us);
++    }
++}
++#endif
++
+ void RCInput::init()
+ {
+ #if AP_RCPROTOCOL_ENABLED
+     AP::RC().init();
+ #endif
+ 
++#if defined(AP_MOWER_PWM_ENABLED)
++    for (uint8_t pin = 54; pin <= 57; pin++) {
++        if (!hal.gpio->attach_interrupt(pin,
++                FUNCTOR_BIND_MEMBER(&RCInput::pwm_edge, void, uint8_t, bool, uint32_t),
++                AP_HAL::GPIO::INTERRUPT_BOTH)) {
++            return;
++        }
++    }
++#else
++
+ #if HAL_USE_ICU == TRUE
+     //attach timer channel on which the signal will be received
+     sig_reader.attach_capture_timer(&RCIN_ICU_TIMER, RCIN_ICU_CHANNEL, STM32_RCIN_DMA_STREAM, STM32_RCIN_DMA_CHANNEL);
+@@ -47,6 +66,7 @@ void RCInput::init()
+     pulse_input_enabled = true;
+ #endif
+ 
++#endif
+     _init = true;
+ }
+ 
+@@ -57,7 +77,7 @@ void RCInput::init()
+ void RCInput::pulse_input_enable(bool enable)
+ {
+     pulse_input_enabled = enable;
+-#if HAL_USE_ICU == TRUE || HAL_USE_EICU == TRUE
++#if (HAL_USE_ICU == TRUE || HAL_USE_EICU == TRUE) && !defined(AP_MOWER_PWM_ENABLED)
+     if (!enable) {
+         sig_reader.disable();
+     }
+@@ -72,8 +92,15 @@ bool RCInput::new_input()
+     bool valid;
+     {
+         WITH_SEMAPHORE(rcin_mutex);
++#if defined(AP_MOWER_PWM_ENABLED)
++        valid = _link.poll(AP_HAL::millis(), _num_channels);
++        if (valid) {
++            memcpy(_rc_values, _pending, sizeof(_pending));
++        }
++#else
+         valid = _rcin_timestamp_last_signal != _last_read;
+         _last_read = _rcin_timestamp_last_signal;
++#endif
+     }
+ 
+     return valid;
+@@ -121,7 +148,17 @@ void RCInput::_timer_tick(void)
+     if (!_init) {
+         return;
+     }
+-#if AP_RCPROTOCOL_ENABLED
++#if defined(AP_MOWER_PWM_ENABLED)
++    uint16_t frame[4];
++    void *irqstate = hal.scheduler->disable_interrupts_save();
++    const bool ready = _pwm.take(AP_HAL::micros(), frame);
++    hal.scheduler->restore_interrupts(irqstate);
++    if (ready) {
++        WITH_SEMAPHORE(rcin_mutex);
++        memcpy(_pending, frame, sizeof(frame));
++        _link.publish(AP_HAL::millis());
++    }
++#elif AP_RCPROTOCOL_ENABLED
+     AP_RCProtocol &rcprot = AP::RC();
+ 
+ #if HAL_USE_ICU == TRUE
+diff --git a/libraries/AP_HAL_ChibiOS/RCInput.h b/libraries/AP_HAL_ChibiOS/RCInput.h
+index 85dc021..4fefc25 100644
+--- a/libraries/AP_HAL_ChibiOS/RCInput.h
++++ b/libraries/AP_HAL_ChibiOS/RCInput.h
+@@ -18,6 +18,9 @@
+ 
+ #include "AP_HAL_ChibiOS.h"
+ #include "Semaphores.h"
++#if defined(AP_MOWER_PWM_ENABLED)
++#include "MowerPWM.h"
++#endif
+ 
+ #include <AP_RCProtocol/AP_RCProtocol.h>
+ 
+@@ -53,8 +56,19 @@ public:
+     }
+ 
+     void _timer_tick(void);
++#if defined(AP_MOWER_PWM_ENABLED)
++    const char *protocol() const override {
++        return _init ? "PWM4" : "PWM4 pin error";
++    }
++#endif
+ 
+ private:
++#if defined(AP_MOWER_PWM_ENABLED)
++    MowerPWM _pwm;
++    void pwm_edge(uint8_t pin, bool high, uint32_t us);
++    uint16_t _pending[4] {};
++    MowerLink _link;
++#endif
+     uint16_t _rc_values[RC_INPUT_MAX_CHANNELS] = {0};
+ 
+     uint64_t _last_read;
