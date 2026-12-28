@@ -1,0 +1,452 @@
+{
+  "ok": true,
+  "value": {
+    "modified": false,
+    "mesh": {
+      "H10": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          190.0,
+          283.0,
+          194.64999
+        ],
+        "tri": 15116,
+        "v": 623903.562,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H10_battery_box_1x.stl",
+        "src": "A4Bin",
+        "qty": 1,
+        "bed": [
+          3996.58,
+          3996.58
+        ],
+        "volume_err_pct": -0.0052,
+        "ok": true
+      },
+      "H11": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          166.01883,
+          127.54507,
+          249.5
+        ],
+        "tri": 28304,
+        "v": 206494.859,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H11_fender_left_1x.stl",
+        "src": "A5Arch",
+        "qty": 1,
+        "bed": [
+          239.41,
+          252.59
+        ],
+        "volume_err_pct": 0.063,
+        "ok": true
+      },
+      "H12": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          166.01883,
+          127.54507,
+          249.5
+        ],
+        "tri": 28278,
+        "v": 206496.812,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H12_fender_right_1x.stl",
+        "src": "A5ArchR",
+        "qty": 1,
+        "bed": [
+          239.41,
+          252.59
+        ],
+        "volume_err_pct": 0.064,
+        "ok": true
+      },
+      "H20L": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          117.5,
+          196.8,
+          250.5
+        ],
+        "tri": 33712,
+        "v": 210635.422,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H20L_side_left_1x.stl",
+        "src": "V3Side",
+        "qty": 1,
+        "bed": [
+          288.0,
+          288.0
+        ],
+        "volume_err_pct": -0.0113,
+        "ok": true
+      },
+      "H20R": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          117.5,
+          196.8,
+          250.5
+        ],
+        "tri": 33776,
+        "v": 210637.75,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H20R_side_right_1x.stl",
+        "src": "V3SideR",
+        "qty": 1,
+        "bed": [
+          288.0,
+          288.0
+        ],
+        "volume_err_pct": -0.0102,
+        "ok": true
+      },
+      "H20": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          190.0,
+          230.2,
+          9.0
+        ],
+        "tri": 65690,
+        "v": 318020.969,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H20_battery_lid_1x.stl",
+        "src": "V3Cap",
+        "qty": 1,
+        "bed": [
+          43480.71,
+          43480.71
+        ],
+        "volume_err_pct": -0.0142,
+        "ok": true
+      },
+      "H21": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          30.81628,
+          211.99832,
+          206.0
+        ],
+        "tri": 36026,
+        "v": 261367.453,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H21_vent_lid_1x.stl",
+        "src": "V3Hatch",
+        "qty": 1,
+        "bed": [
+          299.07,
+          416.84
+        ],
+        "volume_err_pct": 0.0013,
+        "ok": true
+      },
+      "H30": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          262.4559,
+          262.4559,
+          161.5
+        ],
+        "tri": 41232,
+        "v": 207430.172,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H30_hood_1x.stl",
+        "src": "A4Hood",
+        "qty": 1,
+        "bed": [
+          47.76,
+          47.76
+        ],
+        "volume_err_pct": -0.0196,
+        "ok": true
+      },
+      "H31": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          111.0,
+          216.41478,
+          37.25
+        ],
+        "tri": 26650,
+        "v": 108093.93,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "H31_nose_1x.stl",
+        "src": "A4Bumper",
+        "qty": 1,
+        "bed": [
+          12111.86,
+          12739.89
+        ],
+        "volume_err_pct": -0.0182,
+        "ok": true
+      },
+      "K01": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          43.99179,
+          43.9959,
+          35.3
+        ],
+        "tri": 9490,
+        "v": 19403.068,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "K01_rear_knob_2x.stl",
+        "src": "V3DialB",
+        "qty": 2,
+        "bed": [
+          509.17,
+          626.35
+        ],
+        "volume_err_pct": -0.1123,
+        "ok": true
+      },
+      "K02": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          43.99179,
+          43.9959,
+          24.8
+        ],
+        "tri": 9490,
+        "v": 17812.594,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "K02_front_knob_2x.stl",
+        "src": "V3DialF",
+        "qty": 2,
+        "bed": [
+          509.17,
+          626.35
+        ],
+        "volume_err_pct": -0.116,
+        "ok": true
+      },
+      "P01": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          208.7,
+          178.89999,
+          56.0
+        ],
+        "tri": 17572,
+        "v": 354259.406,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "P01_rear_left_1x.stl",
+        "src": "A6LTray",
+        "qty": 1,
+        "bed": [
+          31593.02,
+          31593.02
+        ],
+        "volume_err_pct": 0.0019,
+        "ok": true
+      },
+      "P02": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          208.7,
+          178.89999,
+          56.0
+        ],
+        "tri": 16506,
+        "v": 355567.375,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "P02_rear_right_1x.stl",
+        "src": "A6RTray",
+        "qty": 1,
+        "bed": [
+          27365.0,
+          27365.0
+        ],
+        "volume_err_pct": 0.0021,
+        "ok": true
+      },
+      "P03": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          230.0,
+          80.0,
+          94.0
+        ],
+        "tri": 15614,
+        "v": 273353.438,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "P03_side_left_1x.stl",
+        "src": "QRail",
+        "qty": 1,
+        "bed": [
+          14059.22,
+          14059.22
+        ],
+        "volume_err_pct": -0.0041,
+        "ok": true
+      },
+      "P04": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          230.0,
+          80.0,
+          94.0
+        ],
+        "tri": 15614,
+        "v": 273353.844,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "P04_side_right_1x.stl",
+        "src": "QRailR",
+        "qty": 1,
+        "bed": [
+          14059.22,
+          14059.22
+        ],
+        "volume_err_pct": -0.004,
+        "ok": true
+      },
+      "P05": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          270.70001,
+          280.0,
+          71.0
+        ],
+        "tri": 25034,
+        "v": 571067.062,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "P05_front_SC55_A20_1pcs.stl",
+        "src": "A4Base",
+        "qty": 1,
+        "bed": [
+          31664.17,
+          31664.17
+        ],
+        "volume_err_pct": -0.0066,
+        "ok": true
+      },
+      "W01": {
+        "bb": [
+          0.0,
+          0.0,
+          0.0,
+          102.0,
+          88.43216,
+          55.0
+        ],
+        "tri": 19240,
+        "v": 76101.039,
+        "solid": true,
+        "parts": 1,
+        "nonmanifold": false,
+        "misoriented": false,
+        "selfcross": false,
+        "name": "W01_motor_cover_M3x16_2x.stl",
+        "src": "A6Cup",
+        "qty": 2,
+        "bed": [
+          2260.37,
+          2260.37
+        ],
+        "volume_err_pct": -0.0148,
+        "ok": true
+      }
+    },
+    "all": true,
+    "qty": 20
+  }
+}
