@@ -13,6 +13,9 @@
 __pycache__/
 .pytest_cache/
 *.FCStd
+!/cad/Mower-3508.FCStd
+!/cad/drive/VPTC-30-1.FCStd
+!/cad/drive/SunnySky-V3508-16.FCStd
 *.FCStd.*
 *.FCStd.bak
 *.FCStd1
